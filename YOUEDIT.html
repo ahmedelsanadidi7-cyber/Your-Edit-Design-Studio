@@ -1,0 +1,1090 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YOUR EDIT — Design Studio</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/fabric.js/5.3.1/fabric.min.js"></script>
+<style>
+:root {
+  --bg:       #070910;
+  --bg2:      #0b0d18;
+  --surface:  rgba(255,255,255,0.04);
+  --surface2: rgba(255,255,255,0.07);
+  --border:   rgba(255,255,255,0.07);
+  --border2:  rgba(255,255,255,0.12);
+  --accent:   #6366f1;
+  --accent-g: rgba(99,102,241,0.14);
+  --text:     #d4d8f0;
+  --muted:    #4a4d6a;
+  --danger:   #f87171;
+  --sz-nav:   52px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;overflow:hidden}
+body{
+  background:var(--bg);
+  background-image:
+    radial-gradient(ellipse 70% 40% at 50% -5%, rgba(99,102,241,0.07) 0%, transparent 65%);
+  color:var(--text);
+  font-family:'Outfit',sans-serif;
+  display:flex;flex-direction:column;
+}
+
+/* ─── NAV ─── */
+nav{
+  height:var(--sz-nav);flex-shrink:0;
+  background:rgba(7,9,16,0.85);
+  backdrop-filter:blur(24px);
+  border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 18px;z-index:200;
+}
+.logo{
+  font-size:.9rem;font-weight:900;letter-spacing:4px;
+  text-transform:uppercase;color:#fff;
+}
+.logo b{color:var(--accent)}
+.nav-tabs{
+  display:flex;gap:2px;
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:9px;padding:3px;
+}
+.ntab{
+  padding:5px 18px;border-radius:6px;border:none;
+  background:transparent;color:var(--muted);
+  font-family:'Outfit',sans-serif;font-size:.76rem;font-weight:600;
+  cursor:pointer;transition:.15s;letter-spacing:.5px;
+}
+.ntab:hover{color:var(--text);background:var(--surface2)}
+.ntab.on{background:var(--accent-g);color:var(--accent)}
+.nav-r{display:flex;gap:8px}
+.btn{
+  padding:6px 16px;border-radius:7px;border:none;
+  font-family:'Outfit',sans-serif;font-size:.76rem;font-weight:600;
+  cursor:pointer;transition:.15s;letter-spacing:.3px;
+}
+.btn-g{background:var(--surface);border:1px solid var(--border);color:var(--text)}
+.btn-g:hover{background:var(--surface2);border-color:var(--border2)}
+.btn-a{background:var(--accent);color:#fff}
+.btn-a:hover{opacity:.88;transform:translateY(-1px)}
+
+/* ─── PAGES ─── */
+.page{display:none;flex:1;overflow:hidden}
+.page.on{display:flex}
+
+/* ═══════════════════════
+   HOME
+═══════════════════════ */
+#p-home{
+  flex-direction:column;align-items:center;justify-content:center;
+  gap:30px;text-align:center;
+}
+.h-title{
+  font-size:clamp(2.8rem,6vw,5.5rem);
+  font-weight:900;letter-spacing:-2px;line-height:1.05;color:#fff;
+}
+.h-title span{
+  background:linear-gradient(130deg,var(--accent) 20%,#a5b4fc);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.h-sub{color:var(--muted);font-size:.98rem;max-width:420px;line-height:1.8;font-weight:400}
+.h-cta{display:flex;gap:10px}
+.btn-lg{padding:12px 32px;font-size:.9rem;border-radius:10px}
+.h-chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;max-width:560px}
+.chip{
+  display:flex;align-items:center;gap:6px;
+  padding:7px 14px;background:var(--surface);
+  border:1px solid var(--border);border-radius:100px;
+  font-size:.74rem;color:var(--muted);font-weight:500;
+}
+
+/* ═══════════════════════
+   EDITOR
+═══════════════════════ */
+#p-editor{flex-direction:row}
+
+/* Left sidebar */
+.ed-l{
+  width:185px;flex-shrink:0;
+  background:rgba(7,9,16,0.75);
+  backdrop-filter:blur(20px);
+  border-right:1px solid var(--border);
+  display:flex;flex-direction:column;
+  padding:10px 8px;gap:2px;
+  overflow-y:auto;
+}
+.sl{
+  font-size:.6rem;font-weight:700;letter-spacing:1.8px;
+  text-transform:uppercase;color:var(--muted);
+  padding:8px 8px 4px;margin-top:4px;
+}
+.tb{
+  display:flex;align-items:center;gap:9px;
+  padding:9px 10px;border-radius:8px;
+  border:1px solid transparent;background:transparent;
+  color:var(--muted);font-family:'Outfit',sans-serif;
+  font-size:.78rem;font-weight:500;
+  cursor:pointer;transition:.12s;width:100%;text-align:left;
+}
+.tb:hover{background:var(--surface2);color:var(--text)}
+.tb.on{background:var(--accent-g);border-color:rgba(99,102,241,.22);color:var(--accent)}
+.tb .ic{font-size:.95rem;width:18px;text-align:center;flex-shrink:0}
+.sep{height:1px;background:var(--border);margin:6px 2px}
+
+/* Shape grid */
+.sg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:2px 0}
+.sb{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:3px;padding:8px 2px;border-radius:8px;
+  border:1px solid transparent;background:var(--surface);
+  color:var(--muted);font-family:'Outfit',sans-serif;
+  font-size:.6rem;font-weight:500;cursor:pointer;transition:.12s;
+}
+.sb:hover{background:var(--surface2);color:var(--text);border-color:var(--border)}
+.sb.on{background:var(--accent-g);border-color:rgba(99,102,241,.25);color:var(--accent)}
+.sb .si{font-size:1.15rem;line-height:1}
+
+.del-btn{
+  margin-top:auto;display:flex;align-items:center;gap:8px;
+  padding:8px 10px;border-radius:8px;
+  border:1px solid rgba(248,113,113,.18);
+  background:rgba(248,113,113,.05);color:var(--danger);
+  font-family:'Outfit',sans-serif;font-size:.76rem;font-weight:600;
+  cursor:pointer;transition:.12s;width:100%;
+}
+.del-btn:hover{background:rgba(248,113,113,.12);border-color:rgba(248,113,113,.35)}
+
+/* Toolbar strip */
+.ed-toolbar{
+  height:46px;flex-shrink:0;
+  background:rgba(7,9,16,0.75);backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+  display:flex;align-items:center;gap:5px;padding:0 12px;
+  overflow-x:auto;
+}
+.ed-toolbar::-webkit-scrollbar{height:0}
+.tg{
+  display:flex;align-items:center;gap:5px;
+  padding:4px 8px;background:var(--surface);
+  border:1px solid var(--border);border-radius:7px;
+  flex-shrink:0;
+}
+.tl{font-size:.67rem;color:var(--muted);font-weight:500;white-space:nowrap}
+.tc{
+  width:24px;height:24px;border-radius:5px;
+  border:1px solid var(--border2);overflow:hidden;
+  position:relative;cursor:pointer;flex-shrink:0;
+}
+.tc input{position:absolute;inset:-6px;opacity:0;cursor:pointer;width:150%;height:150%}
+.ti{
+  background:transparent;border:none;color:var(--text);
+  font-family:'Outfit',sans-serif;font-size:.74rem;
+  width:40px;text-align:center;
+}
+.ti:focus{outline:none}
+.ts{
+  background:transparent;border:none;color:var(--text);
+  font-family:'Outfit',sans-serif;font-size:.74rem;
+}
+.ts:focus{outline:none}
+.tsep{width:1px;height:22px;background:var(--border);flex-shrink:0}
+
+/* Canvas area */
+.ed-c{
+  flex:1;display:flex;flex-direction:column;overflow:hidden;
+}
+.canvas-wrap{
+  flex:1;overflow:auto;display:flex;
+  align-items:center;justify-content:center;padding:28px;
+  background:var(--bg2);
+  background-image:
+    radial-gradient(circle, rgba(255,255,255,0.055) 1px, transparent 1px);
+  background-size:22px 22px;
+}
+#fc{
+  box-shadow:0 0 0 1px rgba(255,255,255,0.07),
+             0 24px 70px rgba(0,0,0,0.7);
+}
+
+/* Right panel */
+.ed-r{
+  width:180px;flex-shrink:0;
+  background:rgba(7,9,16,0.75);backdrop-filter:blur(20px);
+  border-left:1px solid var(--border);
+  padding:10px 10px;display:flex;flex-direction:column;gap:10px;
+  overflow-y:auto;
+}
+.pt{font-size:.6rem;font-weight:700;letter-spacing:1.8px;text-transform:uppercase;color:var(--muted)}
+.pr{display:flex;flex-direction:column;gap:4px}
+.pl{
+  font-size:.7rem;color:var(--muted);font-weight:500;
+  display:flex;justify-content:space-between;
+}
+.pl span{color:var(--accent);font-weight:700}
+.psl{width:100%;accent-color:var(--accent);cursor:pointer;height:4px}
+.pi{
+  width:100%;background:var(--surface);border:1px solid var(--border);
+  border-radius:6px;color:var(--text);font-family:'Outfit',sans-serif;
+  font-size:.74rem;padding:6px 8px;
+}
+.pi:focus{outline:none;border-color:rgba(99,102,241,.4)}
+.ag{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+.ab{
+  padding:6px;border-radius:6px;border:1px solid var(--border);
+  background:var(--surface);color:var(--muted);cursor:pointer;
+  font-size:.8rem;text-align:center;transition:.12s;
+}
+.ab:hover{background:var(--accent-g);color:var(--accent);border-color:rgba(99,102,241,.3)}
+.lr{display:flex;gap:4px}
+.lb{
+  flex:1;padding:6px 4px;border-radius:6px;border:1px solid var(--border);
+  background:var(--surface);color:var(--muted);cursor:pointer;
+  font-family:'Outfit',sans-serif;font-size:.68rem;font-weight:600;transition:.12s;
+}
+.lb:hover{background:var(--surface2);color:var(--text)}
+
+/* ═══════════════════════
+   TEMPLATES
+═══════════════════════ */
+#p-templates{flex-direction:column}
+.th{
+  padding:18px 26px 14px;border-bottom:1px solid var(--border);
+  background:rgba(7,9,16,.6);
+  display:flex;align-items:center;justify-content:space-between;flex-shrink:0;
+}
+.th-title{font-size:1.05rem;font-weight:700;color:#fff}
+.th-sub{font-size:.74rem;color:var(--muted);margin-top:2px}
+.cats{display:flex;gap:5px}
+.cat{
+  padding:5px 14px;border-radius:100px;
+  border:1px solid var(--border);background:transparent;
+  color:var(--muted);font-family:'Outfit',sans-serif;
+  font-size:.72rem;font-weight:600;cursor:pointer;transition:.12s;
+}
+.cat:hover,.cat.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.tgrid{
+  flex:1;overflow-y:auto;padding:20px 26px;
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));
+  gap:12px;align-content:start;
+}
+.tcard{
+  border-radius:11px;border:1px solid var(--border);overflow:hidden;
+  cursor:pointer;transition:.2s;background:var(--surface);
+  aspect-ratio:4/5;display:flex;flex-direction:column;position:relative;
+}
+.tcard:hover{transform:translateY(-3px);border-color:rgba(99,102,241,.4);box-shadow:0 12px 30px rgba(0,0,0,.5)}
+.tthumb{
+  flex:1;display:flex;align-items:center;justify-content:center;
+  font-size:2.8rem;position:relative;
+}
+.tinfo{padding:9px 12px;border-top:1px solid var(--border)}
+.tname{font-size:.76rem;font-weight:600;color:var(--text)}
+.tsize{font-size:.67rem;color:var(--muted);margin-top:1px}
+.tover{
+  position:absolute;inset:0;background:rgba(99,102,241,.18);
+  backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;
+  opacity:0;transition:.18s;font-size:.78rem;font-weight:700;color:#fff;letter-spacing:1px;
+}
+.tcard:hover .tover{opacity:1}
+
+/* ═══════════════════════
+   EXPORT
+═══════════════════════ */
+#p-export{align-items:center;justify-content:center;padding:28px}
+.exp-wrap{
+  display:flex;gap:22px;width:100%;max-width:800px;
+  height:100%;max-height:520px;
+}
+.exp-prev{
+  flex:1;background:var(--surface);border:1px solid var(--border);
+  border-radius:13px;padding:18px;display:flex;flex-direction:column;gap:10px;
+}
+.exp-pt{font-size:.62rem;font-weight:700;letter-spacing:1.8px;text-transform:uppercase;color:var(--muted)}
+#exp-img{
+  flex:1;background:#0e1020;border:1px solid var(--border);
+  border-radius:8px;display:flex;align-items:center;justify-content:center;overflow:hidden;
+}
+#exp-img img{max-width:100%;max-height:100%;border-radius:4px}
+.exp-info{font-size:.7rem;color:var(--muted);text-align:center}
+.exp-opts{width:230px;display:flex;flex-direction:column;gap:12px}
+.exp-sec{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:11px;padding:14px;display:flex;flex-direction:column;gap:9px;
+}
+.exp-st{font-size:.6rem;font-weight:700;letter-spacing:1.8px;text-transform:uppercase;color:var(--muted)}
+.fmt-grid{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.fmt{
+  padding:8px;border-radius:7px;border:1px solid var(--border);
+  background:transparent;color:var(--muted);
+  font-family:'Outfit',sans-serif;font-size:.74rem;font-weight:600;
+  cursor:pointer;transition:.12s;
+}
+.fmt:hover,.fmt.on{background:var(--accent-g);border-color:rgba(99,102,241,.35);color:var(--accent)}
+.qrow,.bgrow{display:flex;gap:5px}
+.qb,.bgb{
+  flex:1;padding:7px;border-radius:7px;border:1px solid var(--border);
+  background:transparent;color:var(--muted);font-family:'Outfit',sans-serif;
+  font-size:.72rem;cursor:pointer;transition:.12s;
+}
+.qb:hover,.qb.on,.bgb:hover,.bgb.on{background:var(--accent-g);border-color:rgba(99,102,241,.35);color:var(--accent)}
+.dl-btn{
+  width:100%;padding:13px;border-radius:10px;border:none;
+  background:var(--accent);color:#fff;
+  font-family:'Outfit',sans-serif;font-size:.88rem;font-weight:700;
+  cursor:pointer;letter-spacing:.5px;transition:.15s;
+}
+.dl-btn:hover{opacity:.9;transform:translateY(-1px)}
+
+/* ─── Toast ─── */
+.toast{
+  position:fixed;bottom:18px;left:50%;
+  transform:translateX(-50%) translateY(8px);
+  background:rgba(255,255,255,.08);backdrop-filter:blur(20px);
+  border:1px solid rgba(255,255,255,.1);color:#fff;
+  padding:8px 20px;border-radius:100px;font-size:.78rem;font-weight:500;
+  z-index:9999;opacity:0;transition:.25s;pointer-events:none;white-space:nowrap;
+}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* Scrollbars */
+::-webkit-scrollbar{width:3px;height:3px}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:3px}
+::-webkit-scrollbar-track{background:transparent}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">YOUR<b>·</b>EDIT</div>
+  <div class="nav-tabs">
+    <button class="ntab" onclick="gp('home')">Home</button>
+    <button class="ntab on" onclick="gp('editor')">Editor</button>
+    <button class="ntab" onclick="gp('templates')">Templates</button>
+    <button class="ntab" onclick="gp('export')">Export</button>
+  </div>
+  <div class="nav-r">
+    <button class="btn btn-g" onclick="clearAll()">✕ Clear</button>
+    <button class="btn btn-a" onclick="gp('export')">↓ Export</button>
+  </div>
+</nav>
+
+<!-- ═══ HOME ═══ -->
+<div class="page" id="p-home">
+  <h1 class="h-title">Design That<br><span>Speaks</span></h1>
+  <p class="h-sub">أداة تصميم احترافية. ارسم أشكال هندسية، أضف صور، نصوص وصدّر تصميمك.</p>
+  <div class="h-cta">
+    <button class="btn btn-a btn-lg" onclick="gp('editor')">✦ Open Editor</button>
+    <button class="btn btn-g btn-lg" onclick="gp('templates')">Browse Templates</button>
+  </div>
+  <div class="h-chips">
+    <div class="chip">🖼 PNG Upload</div>
+    <div class="chip">⬡ 15+ Shapes</div>
+    <div class="chip">✏️ Free Draw</div>
+    <div class="chip">🔤 Text</div>
+    <div class="chip">⬇ Export</div>
+    <div class="chip">🎨 Colors</div>
+  </div>
+</div>
+
+<!-- ═══ EDITOR ═══ -->
+<div class="page on" id="p-editor">
+
+  <!-- LEFT SIDEBAR -->
+  <div class="ed-l">
+    <div class="sl">Tools</div>
+    <button class="tb on" id="tb-select" onclick="setTool('select')"><span class="ic">↖</span>Select</button>
+    <button class="tb" id="tb-draw"   onclick="setTool('draw')"  ><span class="ic">✏️</span>Pencil</button>
+    <button class="tb" id="tb-text"   onclick="setTool('text')"  ><span class="ic">T</span>Text</button>
+    <button class="tb" id="tb-image"  onclick="triggerUpload()"  ><span class="ic">🖼</span>Image</button>
+
+    <div class="sep"></div>
+    <div class="sl">Draw (drag)</div>
+    <div class="sg">
+      <button class="sb" id="sb-line"     onclick="setTool('line')"    ><span class="si">╱</span>Line</button>
+      <button class="sb" id="sb-rect"     onclick="setTool('rect')"    ><span class="si">▭</span>Rect</button>
+      <button class="sb" id="sb-square"   onclick="setTool('square')"  ><span class="si">□</span>Square</button>
+      <button class="sb" id="sb-circle"   onclick="setTool('circle')"  ><span class="si">◯</span>Ellipse</button>
+      <button class="sb" id="sb-triangle" onclick="setTool('triangle')" ><span class="si">△</span>Triangle</button>
+      <button class="sb" id="sb-rrect"    onclick="setTool('rrect')"   ><span class="si">▢</span>Round</button>
+    </div>
+
+    <div class="sep"></div>
+    <div class="sl">Shapes (click)</div>
+    <div class="sg">
+      <button class="sb" onclick="addS('star')"       ><span class="si">★</span>Star</button>
+      <button class="sb" onclick="addS('hex')"        ><span class="si">⬡</span>Hex</button>
+      <button class="sb" onclick="addS('pentagon')"   ><span class="si">⬠</span>Pent</button>
+      <button class="sb" onclick="addS('diamond')"    ><span class="si">◇</span>Diamond</button>
+      <button class="sb" onclick="addS('arrow')"      ><span class="si">➤</span>Arrow</button>
+      <button class="sb" onclick="addS('heart')"      ><span class="si">♡</span>Heart</button>
+      <button class="sb" onclick="addS('plus')"       ><span class="si">✛</span>Plus</button>
+      <button class="sb" onclick="addS('octagon')"    ><span class="si">⯃</span>Oct</button>
+      <button class="sb" onclick="addS('parallelogram')"><span class="si">▱</span>Para</button>
+      <button class="sb" onclick="addS('trapezoid')"  ><span class="si">⏢</span>Trap</button>
+      <button class="sb" onclick="addS('crescent')"   ><span class="si">☽</span>Moon</button>
+      <button class="sb" onclick="addS('doublearrow')"><span class="si">↔</span>D-Arrow</button>
+    </div>
+
+    <div class="sep"></div>
+    <button class="del-btn" onclick="deleteSelected()">🗑 Delete Selected</button>
+    <button class="del-btn" onclick="clearAll()" style="margin-top:4px;border-color:rgba(248,113,113,.08);opacity:.65">✕ Clear All</button>
+  </div>
+
+  <!-- CENTER -->
+  <div class="ed-c">
+    <!-- Toolbar -->
+    <div class="ed-toolbar">
+      <div class="tg">
+        <span class="tl">Fill</span>
+        <div class="tc" id="fill-sw" style="background:#6366f1">
+          <input type="color" id="fill-col" value="#6366f1" oninput="onFill(this.value)">
+        </div>
+      </div>
+      <div class="tsep"></div>
+      <div class="tg">
+        <span class="tl">Stroke</span>
+        <div class="tc" id="str-sw" style="background:#a5b4fc">
+          <input type="color" id="str-col" value="#a5b4fc" oninput="onStroke(this.value)">
+        </div>
+        <input class="ti" id="str-w" type="number" value="0" min="0" max="30" title="Width" oninput="onStrokeW(this.value)" style="width:34px">
+      </div>
+      <div class="tsep"></div>
+      <div class="tg">
+        <span class="tl">Brush</span>
+        <input class="ti" id="brush-sz" type="number" value="6" min="1" max="80" oninput="onBrush(this.value)" style="width:34px">
+      </div>
+      <div class="tsep"></div>
+      <div class="tg">
+        <span class="tl">Font</span>
+        <select class="ts" id="font-fam" onchange="onFont()">
+          <option>Outfit</option><option>Georgia</option><option>Impact</option>
+          <option>Arial</option><option>Courier New</option><option>Times New Roman</option>
+        </select>
+        <input class="ti" id="font-sz" type="number" value="36" min="8" max="400" oninput="onFont()" style="width:40px">
+      </div>
+      <div class="tsep"></div>
+      <div class="tg">
+        <span class="tl">W</span>
+        <input class="ti" id="cv-w" type="number" value="900" min="100" max="3000" onchange="resizeCv()" style="width:52px">
+        <span class="tl">H</span>
+        <input class="ti" id="cv-h" type="number" value="540" min="100" max="3000" onchange="resizeCv()" style="width:52px">
+      </div>
+      <div class="tsep"></div>
+      <div class="tg">
+        <span class="tl">BG</span>
+        <div class="tc" id="bg-sw" style="background:#ffffff">
+          <input type="color" id="bg-col" value="#ffffff" oninput="onBg(this.value)">
+        </div>
+      </div>
+    </div>
+
+    <!-- Canvas -->
+    <div class="canvas-wrap" id="canvas-wrap">
+      <canvas id="fc"></canvas>
+    </div>
+  </div>
+
+  <!-- RIGHT PANEL -->
+  <div class="ed-r">
+    <div class="pt" style="margin-bottom:2px">Transform</div>
+    <div class="pr">
+      <div class="pl">Opacity <span id="op-v">100%</span></div>
+      <input type="range" class="psl" id="op-sl" min="0" max="100" value="100" oninput="onOpac(this.value)">
+    </div>
+    <div class="pr">
+      <div class="pl">Rotation <span id="ro-v">0°</span></div>
+      <input type="range" class="psl" id="ro-sl" min="0" max="360" value="0" oninput="onRot(this.value)">
+    </div>
+
+    <div class="sep"></div>
+    <div class="pt">Layer</div>
+    <div class="lr">
+      <button class="lb" onclick="lf()">↑ Front</button>
+      <button class="lb" onclick="lb()">↓ Back</button>
+    </div>
+    <div class="lr" style="margin-top:4px">
+      <button class="lb" onclick="lff()">↑ Fwd</button>
+      <button class="lb" onclick="lbb()">↓ Bwd</button>
+    </div>
+
+    <div class="sep"></div>
+    <div class="pt">Align</div>
+    <div class="ag">
+      <button class="ab" onclick="aln('left')"   title="Left">⟵</button>
+      <button class="ab" onclick="aln('cx')"     title="Center H">⟺</button>
+      <button class="ab" onclick="aln('right')"  title="Right">⟶</button>
+      <button class="ab" onclick="aln('top')"    title="Top">↑</button>
+      <button class="ab" onclick="aln('cy')"     title="Center V">↕</button>
+      <button class="ab" onclick="aln('bottom')" title="Bottom">↓</button>
+    </div>
+
+    <div class="sep"></div>
+    <div class="pt">Duplicate</div>
+    <button class="lb" style="width:100%;padding:8px" onclick="dup()">⊕ Duplicate</button>
+
+    <div class="sep"></div>
+    <div class="pt">Canvas BG</div>
+    <input type="color" id="bg-col2" value="#ffffff" oninput="onBg(this.value)" class="pi" style="height:34px;padding:2px;cursor:pointer">
+  </div>
+</div>
+
+<!-- ═══ TEMPLATES ═══ -->
+<div class="page" id="p-templates">
+  <div class="th">
+    <div>
+      <div class="th-title">Templates</div>
+      <div class="th-sub">اختر قالب كنقطة بداية للتصميم</div>
+    </div>
+    <div class="cats">
+      <button class="cat on" onclick="flt(this,'all')">All</button>
+      <button class="cat" onclick="flt(this,'social')">Social</button>
+      <button class="cat" onclick="flt(this,'poster')">Poster</button>
+      <button class="cat" onclick="flt(this,'banner')">Banner</button>
+    </div>
+  </div>
+  <div class="tgrid" id="tgrid"></div>
+</div>
+
+<!-- ═══ EXPORT ═══ -->
+<div class="page" id="p-export">
+  <div class="exp-wrap">
+    <div class="exp-prev">
+      <div class="exp-pt">Preview</div>
+      <div id="exp-img"><span style="color:var(--muted);font-size:.8rem">Go to Editor first</span></div>
+      <div class="exp-info" id="exp-info">—</div>
+    </div>
+    <div class="exp-opts">
+      <div class="exp-sec">
+        <div class="exp-st">Format</div>
+        <div class="fmt-grid">
+          <button class="fmt on" id="ef-png"  onclick="sfmt('png')">PNG</button>
+          <button class="fmt"    id="ef-jpeg" onclick="sfmt('jpeg')">JPEG</button>
+          <button class="fmt"    id="ef-webp" onclick="sfmt('webp')">WebP</button>
+          <button class="fmt"    id="ef-svg"  onclick="sfmt('svg')">SVG</button>
+        </div>
+      </div>
+      <div class="exp-sec">
+        <div class="exp-st">Resolution</div>
+        <div class="qrow">
+          <button class="qb"    id="eq-1" onclick="sq(1)">1×</button>
+          <button class="qb on" id="eq-2" onclick="sq(2)">2×</button>
+          <button class="qb"    id="eq-3" onclick="sq(3)">3×</button>
+        </div>
+      </div>
+      <div class="exp-sec">
+        <div class="exp-st">Background</div>
+        <div class="bgrow">
+          <button class="bgb on" id="eb-color" onclick="sbg('color')">Color</button>
+          <button class="bgb"    id="eb-tr"    onclick="sbg('tr')">Transparent</button>
+        </div>
+      </div>
+      <button class="dl-btn" onclick="doExport()">↓ Download</button>
+      <button class="btn btn-g" style="width:100%;text-align:center;padding:10px" onclick="gp('editor')">← Back to Editor</button>
+    </div>
+  </div>
+</div>
+
+<input type="file" id="img-inp" accept="image/*" style="display:none" onchange="loadImg(event)">
+<div class="toast" id="toast"></div>
+
+<script>
+/* ══════════════════════════════════════
+   STATE
+══════════════════════════════════════ */
+let canvas;
+let tool = 'select';
+let isDown = false, sX = 0, sY = 0, dObj = null;
+let eFmt = 'png', eQ = 2, eBg = 'color';
+
+/* ══════════════════════════════════════
+   INIT
+══════════════════════════════════════ */
+window.addEventListener('load', () => {
+  canvas = new fabric.Canvas('fc', {
+    width: 900, height: 540,
+    backgroundColor: '#ffffff',
+    preserveObjectStacking: true,
+    selection: true,
+  });
+  setupEvents();
+  buildTemplates();
+  gp('editor');
+});
+
+/* ══════════════════════════════════════
+   NAVIGATION
+══════════════════════════════════════ */
+function gp(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('on'));
+  document.querySelectorAll('.ntab').forEach((b, i) => {
+    b.classList.toggle('on', ['home','editor','templates','export'][i] === id);
+  });
+  document.getElementById('p-' + id).classList.add('on');
+  if (id === 'export') refreshExpPreview();
+}
+
+/* ══════════════════════════════════════
+   CANVAS EVENTS
+══════════════════════════════════════ */
+function setupEvents() {
+  /* ─ MOUSE DOWN ─ */
+  canvas.on('mouse:down', opt => {
+    if (tool === 'select' || tool === 'draw') return;
+    if (tool === 'text') { addText(opt); return; }
+
+    isDown = true;
+    const p = canvas.getPointer(opt.e);
+    sX = p.x; sY = p.y;
+
+    canvas.selection = false;
+    canvas.discardActiveObject();
+
+    const fill  = document.getElementById('fill-col').value;
+    const strk  = document.getElementById('str-col').value;
+    const sw    = parseInt(document.getElementById('str-w').value) || 0;
+    const base  = { fill, stroke: strk, strokeWidth: sw, selectable: false, evented: false };
+
+    switch (tool) {
+      case 'rect':
+      case 'rrect':
+        dObj = new fabric.Rect({ ...base, left: sX, top: sY, width: 1, height: 1,
+          ...(tool === 'rrect' ? { rx: 16, ry: 16 } : {}) });
+        break;
+      case 'square':
+        dObj = new fabric.Rect({ ...base, left: sX, top: sY, width: 1, height: 1 });
+        break;
+      case 'circle':
+        dObj = new fabric.Ellipse({ ...base, left: sX, top: sY, rx: 1, ry: 1 });
+        break;
+      case 'triangle':
+        dObj = new fabric.Triangle({ ...base, left: sX, top: sY, width: 1, height: 1 });
+        break;
+      case 'line':
+        dObj = new fabric.Line([sX, sY, sX, sY], {
+          stroke: fill, strokeWidth: Math.max(sw, 2),
+          selectable: false, evented: false,
+        });
+        break;
+    }
+    if (dObj) canvas.add(dObj);
+  });
+
+  /* ─ MOUSE MOVE ─ */
+  canvas.on('mouse:move', opt => {
+    if (!isDown || !dObj) return;
+    const p  = canvas.getPointer(opt.e);
+    const dx = p.x - sX, dy = p.y - sY;
+
+    switch (tool) {
+      case 'rect':
+      case 'rrect':
+      case 'triangle':
+        dObj.set({
+          left:   dx < 0 ? p.x : sX,
+          top:    dy < 0 ? p.y : sY,
+          width:  Math.abs(dx),
+          height: Math.abs(dy),
+        });
+        break;
+      case 'square': {
+        const s = Math.min(Math.abs(dx), Math.abs(dy));
+        dObj.set({
+          left:   dx < 0 ? sX - s : sX,
+          top:    dy < 0 ? sY - s : sY,
+          width:  s, height: s,
+        });
+        break;
+      }
+      case 'circle':
+        dObj.set({
+          left: Math.min(sX, p.x), top: Math.min(sY, p.y),
+          rx: Math.abs(dx) / 2, ry: Math.abs(dy) / 2,
+        });
+        break;
+      case 'line':
+        dObj.set({ x2: p.x, y2: p.y });
+        break;
+    }
+    dObj.setCoords();
+    canvas.renderAll();
+  });
+
+  /* ─ MOUSE UP ─ */
+  canvas.on('mouse:up', () => {
+    if (!isDown || !dObj) return;
+    isDown = false;
+
+    // Remove accidental tiny clicks
+    const w = dObj.width || Math.abs((dObj.x2 || 0) - (dObj.x1 || 0));
+    const h = dObj.height || Math.abs((dObj.y2 || 0) - (dObj.y1 || 0));
+    if (w < 4 && h < 4) { canvas.remove(dObj); dObj = null; canvas.selection = true; return; }
+
+    dObj.set({ selectable: true, evented: true });
+    canvas.setActiveObject(dObj);
+    dObj = null;
+    canvas.selection = true;
+    canvas.renderAll();
+    setTool('select');
+  });
+
+  canvas.on('selection:created', syncProps);
+  canvas.on('selection:updated', syncProps);
+}
+
+/* ══════════════════════════════════════
+   TOOLS
+══════════════════════════════════════ */
+function setTool(t) {
+  tool = t;
+  document.querySelectorAll('.tb, .sb').forEach(b => b.classList.remove('on'));
+  const el = document.getElementById('tb-' + t) || document.getElementById('sb-' + t);
+  if (el) el.classList.add('on');
+
+  canvas.isDrawingMode = (t === 'draw');
+  canvas.selection = (t === 'select');
+  canvas.defaultCursor = t === 'text' ? 'text' : t === 'select' ? 'default' : 'crosshair';
+
+  if (t === 'draw') {
+    if (!canvas.freeDrawingBrush) canvas.freeDrawingBrush = new fabric.PencilBrush(canvas);
+    canvas.freeDrawingBrush.color = document.getElementById('fill-col').value;
+    canvas.freeDrawingBrush.width = parseInt(document.getElementById('brush-sz').value) || 6;
+  }
+}
+
+function triggerUpload() { document.getElementById('img-inp').click(); }
+
+function loadImg(e) {
+  const f = e.target.files[0]; if (!f) return;
+  const r = new FileReader();
+  r.onload = ev => {
+    fabric.Image.fromURL(ev.target.result, img => {
+      const sc = Math.min(300 / img.width, 300 / img.height, 1);
+      img.scale(sc).set({ left: 60, top: 60 });
+      canvas.add(img); canvas.setActiveObject(img); canvas.renderAll();
+      toast('✓ Image added'); setTool('select');
+    });
+  };
+  r.readAsDataURL(f); e.target.value = '';
+}
+
+function addText(opt) {
+  const p = canvas.getPointer(opt.e);
+  const t = new fabric.IText('Your Text Here', {
+    left: p.x, top: p.y,
+    fill: document.getElementById('fill-col').value,
+    fontFamily: document.getElementById('font-fam').value,
+    fontSize: parseInt(document.getElementById('font-sz').value) || 36,
+    fontWeight: '700',
+  });
+  canvas.add(t); canvas.setActiveObject(t);
+  t.enterEditing(); t.selectAll();
+  setTool('select');
+}
+
+/* ══════════════════════════════════════
+   PREMADE SHAPES
+══════════════════════════════════════ */
+function poly(n, r, cx, cy, a0 = -Math.PI / 2) {
+  return Array.from({ length: n }, (_, i) => {
+    const a = a0 + (2 * Math.PI / n) * i;
+    return { x: cx + r * Math.cos(a), y: cy + r * Math.sin(a) };
+  });
+}
+
+function shapeBase() {
+  return {
+    fill:        document.getElementById('fill-col').value,
+    stroke:      document.getElementById('str-col').value,
+    strokeWidth: parseInt(document.getElementById('str-w').value) || 0,
+    left: canvas.width / 2 - 65,
+    top:  canvas.height / 2 - 65,
+  };
+}
+
+function addS(type) {
+  const o = shapeBase();
+  let s;
+  switch (type) {
+    case 'star': {
+      const pts = [];
+      for (let i = 0; i < 10; i++) {
+        const rr = i % 2 === 0 ? 65 : 27;
+        const a  = (Math.PI / 5) * i - Math.PI / 2;
+        pts.push({ x: 65 + rr * Math.cos(a), y: 65 + rr * Math.sin(a) });
+      }
+      s = new fabric.Polygon(pts, o); break;
+    }
+    case 'hex':         s = new fabric.Polygon(poly(6, 65, 65, 65), o); break;
+    case 'pentagon':    s = new fabric.Polygon(poly(5, 65, 65, 65), o); break;
+    case 'octagon':     s = new fabric.Polygon(poly(8, 65, 65, 65, -Math.PI / 8), o); break;
+    case 'diamond':     s = new fabric.Polygon([{x:65,y:0},{x:130,y:65},{x:65,y:130},{x:0,y:65}], o); break;
+    case 'parallelogram': s = new fabric.Polygon([{x:30,y:0},{x:130,y:0},{x:100,y:80},{x:0,y:80}], o); break;
+    case 'trapezoid':   s = new fabric.Polygon([{x:20,y:0},{x:110,y:0},{x:130,y:80},{x:0,y:80}], o); break;
+    case 'arrow':
+      s = new fabric.Path('M 0 45 L 80 45 L 80 20 L 130 65 L 80 110 L 80 85 L 0 85 Z', o); break;
+    case 'doublearrow':
+      s = new fabric.Path('M 0 65 L 40 20 L 40 45 L 90 45 L 90 20 L 130 65 L 90 110 L 90 85 L 40 85 L 40 110 Z', o); break;
+    case 'heart':
+      s = new fabric.Path('M 65 110 C 65 110 5 70 5 35 C 5 12 22 2 38 12 C 46 17 55 27 65 35 C 75 27 84 17 92 12 C 108 2 125 12 125 35 C 125 70 65 110 65 110 Z', o); break;
+    case 'plus':
+      s = new fabric.Path('M 45 0 L 85 0 L 85 45 L 130 45 L 130 85 L 85 85 L 85 130 L 45 130 L 45 85 L 0 85 L 0 45 L 45 45 Z', o); break;
+    case 'crescent':
+      s = new fabric.Path('M 65 5 A 60 60 0 1 0 65 125 A 40 40 0 1 1 65 5 Z', o); break;
+  }
+  if (s) {
+    canvas.add(s); canvas.setActiveObject(s); canvas.renderAll();
+    toast('✓ Shape added');
+  }
+}
+
+/* ══════════════════════════════════════
+   PROPERTY CONTROLS
+══════════════════════════════════════ */
+function onFill(v) {
+  document.getElementById('fill-sw').style.background = v;
+  const o = canvas.getActiveObject();
+  if (o) { o.set('fill', v); canvas.renderAll(); }
+  if (tool === 'draw' && canvas.freeDrawingBrush) canvas.freeDrawingBrush.color = v;
+}
+function onStroke(v) {
+  document.getElementById('str-sw').style.background = v;
+  const o = canvas.getActiveObject();
+  if (o) { o.set('stroke', v); canvas.renderAll(); }
+}
+function onStrokeW(v) {
+  const o = canvas.getActiveObject();
+  if (o) { o.set('strokeWidth', parseInt(v) || 0); canvas.renderAll(); }
+}
+function onBrush(v) {
+  if (canvas.freeDrawingBrush) canvas.freeDrawingBrush.width = parseInt(v) || 6;
+}
+function onFont() {
+  const o = canvas.getActiveObject();
+  if (o && (o.type === 'i-text' || o.type === 'text')) {
+    o.set({
+      fontFamily: document.getElementById('font-fam').value,
+      fontSize:   parseInt(document.getElementById('font-sz').value) || 36,
+    });
+    canvas.renderAll();
+  }
+}
+function onBg(v) {
+  canvas.backgroundColor = v; canvas.renderAll();
+  document.getElementById('bg-sw').style.background = v;
+  document.getElementById('bg-col').value  = v;
+  document.getElementById('bg-col2').value = v;
+}
+function onOpac(v) {
+  document.getElementById('op-v').textContent = v + '%';
+  const o = canvas.getActiveObject();
+  if (o) { o.set('opacity', v / 100); canvas.renderAll(); }
+}
+function onRot(v) {
+  document.getElementById('ro-v').textContent = v + '°';
+  const o = canvas.getActiveObject();
+  if (o) { o.rotate(parseInt(v)); canvas.renderAll(); }
+}
+function syncProps() {
+  const o = canvas.getActiveObject(); if (!o) return;
+  const op = Math.round((o.opacity ?? 1) * 100);
+  document.getElementById('op-sl').value = op;
+  document.getElementById('op-v').textContent = op + '%';
+  const rt = Math.round(o.angle ?? 0);
+  document.getElementById('ro-sl').value = rt;
+  document.getElementById('ro-v').textContent = rt + '°';
+}
+
+/* ── Layer ── */
+function lf()  { const o = canvas.getActiveObject(); if(o){canvas.bringToFront(o);canvas.renderAll();} }
+function lb()  { const o = canvas.getActiveObject(); if(o){canvas.sendToBack(o);canvas.renderAll();} }
+function lff() { const o = canvas.getActiveObject(); if(o){canvas.bringForward(o);canvas.renderAll();} }
+function lbb() { const o = canvas.getActiveObject(); if(o){canvas.sendBackwards(o);canvas.renderAll();} }
+
+/* ── Align ── */
+function aln(dir) {
+  const o = canvas.getActiveObject(); if (!o) return;
+  const cW = canvas.width, cH = canvas.height;
+  const oW = o.getScaledWidth(), oH = o.getScaledHeight();
+  if (dir === 'left')   o.set({ left: 0 });
+  if (dir === 'right')  o.set({ left: cW - oW });
+  if (dir === 'cx')     o.set({ left: (cW - oW) / 2 });
+  if (dir === 'top')    o.set({ top: 0 });
+  if (dir === 'bottom') o.set({ top: cH - oH });
+  if (dir === 'cy')     o.set({ top: (cH - oH) / 2 });
+  o.setCoords(); canvas.renderAll();
+}
+
+/* ── Duplicate ── */
+function dup() {
+  const o = canvas.getActiveObject(); if (!o) return;
+  o.clone(cl => {
+    cl.set({ left: o.left + 20, top: o.top + 20, evented: true });
+    canvas.add(cl); canvas.setActiveObject(cl); canvas.renderAll();
+    toast('✓ Duplicated');
+  });
+}
+
+/* ── Delete / Clear ── */
+function deleteSelected() {
+  const objs = canvas.getActiveObjects(); if (!objs.length) { toast('Nothing selected'); return; }
+  canvas.discardActiveObject();
+  objs.forEach(o => canvas.remove(o));
+  canvas.renderAll(); toast('✓ Deleted');
+}
+function clearAll() {
+  if (!confirm('Clear the canvas?')) return;
+  canvas.clear(); canvas.backgroundColor = '#ffffff'; canvas.renderAll(); toast('Canvas cleared');
+}
+
+/* ── Resize ── */
+function resizeCv() {
+  const w = parseInt(document.getElementById('cv-w').value) || 900;
+  const h = parseInt(document.getElementById('cv-h').value) || 540;
+  canvas.setWidth(w); canvas.setHeight(h); canvas.renderAll();
+}
+
+/* ══════════════════════════════════════
+   TEMPLATES
+══════════════════════════════════════ */
+const TMPL = [
+  {name:'Instagram Post', sz:'1080×1080', cat:'social', em:'📸', g:['#130d2a','#7c3aed']},
+  {name:'Story',          sz:'1080×1920', cat:'social', em:'📱', g:['#0a1232','#3b82f6']},
+  {name:'YouTube Thumb',  sz:'1280×720',  cat:'banner', em:'▶️', g:['#3b0000','#ef4444']},
+  {name:'LinkedIn Banner',sz:'1584×396',  cat:'banner', em:'💼', g:['#071222','#0284c7']},
+  {name:'A4 Poster',      sz:'2480×3508', cat:'poster', em:'🖼', g:['#0d0d0d','#334155']},
+  {name:'Twitter Header', sz:'1500×500',  cat:'banner', em:'🐦', g:['#082130','#38bdf8']},
+  {name:'Event Invite',   sz:'1200×628',  cat:'poster', em:'🎉', g:['#1e0a3b','#9333ea']},
+  {name:'Logo',           sz:'500×500',   cat:'social', em:'⚡', g:['#031a0e','#16a34a']},
+  {name:'Business Card',  sz:'1050×600',  cat:'poster', em:'🪪', g:['#181208','#ca8a04']},
+  {name:'Presentation',   sz:'1920×1080', cat:'banner', em:'📊', g:['#0e0d28','#6366f1']},
+  {name:'Wallpaper',      sz:'2560×1440', cat:'poster', em:'🌌', g:['#020310','#4338ca']},
+  {name:'Facebook Post',  sz:'1200×630',  cat:'social', em:'📘', g:['#082060','#3b82f6']},
+];
+
+function buildTemplates() {
+  const grid = document.getElementById('tgrid');
+  TMPL.forEach(t => {
+    const c = document.createElement('div');
+    c.className = 'tcard'; c.dataset.cat = t.cat;
+    c.onclick = () => useTmpl(t);
+    c.innerHTML = `
+      <div class="tthumb" style="background:linear-gradient(140deg,${t.g[0]},${t.g[1]})">
+        <span>${t.em}</span>
+        <div class="tover">USE THIS</div>
+      </div>
+      <div class="tinfo">
+        <div class="tname">${t.name}</div>
+        <div class="tsize">${t.sz}px</div>
+      </div>`;
+    grid.appendChild(c);
+  });
+}
+
+function flt(btn, cat) {
+  document.querySelectorAll('.cat').forEach(b => b.classList.remove('on'));
+  btn.classList.add('on');
+  document.querySelectorAll('.tcard').forEach(c => {
+    c.style.display = (cat === 'all' || c.dataset.cat === cat) ? '' : 'none';
+  });
+}
+
+function useTmpl(t) {
+  const [w, h] = t.sz.split('×').map(Number);
+  const cW = Math.min(w, 1600), cH = Math.min(h, 900);
+  document.getElementById('cv-w').value = cW;
+  document.getElementById('cv-h').value = cH;
+  canvas.setWidth(cW); canvas.setHeight(cH);
+  canvas.clear();
+  const bg = new fabric.Rect({
+    left:0, top:0, width:cW, height:cH,
+    fill: new fabric.Gradient({
+      type:'linear', gradientUnits:'pixels',
+      coords:{x1:0,y1:0,x2:cW,y2:cH},
+      colorStops:[{offset:0,color:t.g[0]},{offset:1,color:t.g[1]}],
+    }),
+    selectable:false, evented:false,
+  });
+  canvas.add(bg); canvas.renderAll();
+  gp('editor'); toast(`✓ "${t.name}" loaded`);
+}
+
+/* ══════════════════════════════════════
+   EXPORT
+══════════════════════════════════════ */
+function sfmt(f) {
+  eFmt = f;
+  document.querySelectorAll('.fmt').forEach(b => b.classList.remove('on'));
+  document.getElementById('ef-' + f).classList.add('on');
+}
+function sq(q) {
+  eQ = q;
+  document.querySelectorAll('.qb').forEach(b => b.classList.remove('on'));
+  document.getElementById('eq-' + q).classList.add('on');
+}
+function sbg(b) {
+  eBg = b;
+  document.querySelectorAll('.bgb').forEach(x => x.classList.remove('on'));
+  document.getElementById('eb-' + b).classList.add('on');
+}
+
+function refreshExpPreview() {
+  if (!canvas) return;
+  try {
+    const url = canvas.toDataURL({ format:'png', multiplier:0.35 });
+    document.getElementById('exp-img').innerHTML = `<img src="${url}">`;
+    document.getElementById('exp-info').textContent =
+      `${canvas.width} × ${canvas.height}px — ${canvas.getObjects().length} objects`;
+  } catch(e) {
+    document.getElementById('exp-img').innerHTML = '<span style="color:var(--muted);font-size:.8rem">Preview unavailable</span>';
+  }
+}
+
+function doExport() {
+  if (!canvas || !canvas.getObjects().length) { toast('Add objects to the canvas first!'); return; }
+  const origBg = canvas.backgroundColor;
+  if (eBg === 'tr') canvas.backgroundColor = '';
+  try {
+    if (eFmt === 'svg') {
+      const svg  = canvas.toSVG();
+      const blob = new Blob([svg], { type:'image/svg+xml' });
+      const url  = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href = url; a.download = 'your-edit.svg'; a.click();
+      URL.revokeObjectURL(url);
+    } else {
+      const url = canvas.toDataURL({ format: eFmt, quality: 0.93, multiplier: eQ });
+      const a = document.createElement('a'); a.href = url; a.download = `your-edit.${eFmt}`; a.click();
+    }
+    toast(`✓ Downloaded as ${eFmt.toUpperCase()} ${eQ}×`);
+  } catch(e) { toast('Export failed'); }
+  canvas.backgroundColor = origBg; canvas.renderAll();
+}
+
+/* ══════════════════════════════════════
+   KEYBOARD
+══════════════════════════════════════ */
+document.addEventListener('keydown', e => {
+  if (!document.getElementById('p-editor').classList.contains('on')) return;
+  const act = document.activeElement;
+  if (act && (act.tagName === 'INPUT' || act.tagName === 'SELECT' || act.isContentEditable)) return;
+  if (e.key === 'Delete' || e.key === 'Backspace') deleteSelected();
+  if (e.key === 'Escape') setTool('select');
+  if (e.key === 'v') setTool('select');
+  if (e.key === 'p') setTool('draw');
+  if (e.key === 't') setTool('text');
+  if ((e.ctrlKey || e.metaKey) && e.key === 'd') { e.preventDefault(); dup(); }
+});
+
+/* ══════════════════════════════════════
+   TOAST
+══════════════════════════════════════ */
+function toast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg; el.classList.add('on');
+  clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('on'), 2400);
+}
+</script>
+</body>
+</html>
